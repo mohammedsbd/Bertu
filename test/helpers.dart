@@ -94,6 +94,7 @@ extension AppTester on WidgetTester {
 
   Future<void> tapText(String text) async {
     await ensureVisible(find.text(text).last);
+    await pump();
     await tap(find.text(text).last);
     await settle();
   }
@@ -105,6 +106,7 @@ extension AppTester on WidgetTester {
       matching: find.text(text),
     );
     await ensureVisible(button);
+    await pump();
     await tap(button);
     await settle();
   }
