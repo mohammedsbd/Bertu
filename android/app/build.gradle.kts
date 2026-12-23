@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "et.edu.bits.stride"
-    compileSdk = flutter.compileSdkVersion
+    // androidx.core 1.19 needs 37. Flutter still defaults to 36.
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
