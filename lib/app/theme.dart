@@ -35,6 +35,9 @@ ThemeData buildTheme(Brightness brightness) {
         surfaceContainer: isLight
             ? const Color(0xFFF4F5F7)
             : const Color(0xFF1C1E21),
+        surfaceContainerHigh: isLight
+            ? const Color(0xFFF4F5F7)
+            : const Color(0xFF26292D),
         surfaceContainerHighest: isLight
             ? const Color(0xFFE3E5E9)
             : const Color(0xFF33363B),

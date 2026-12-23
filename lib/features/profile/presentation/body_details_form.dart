@@ -26,7 +26,8 @@ class BodyDetailsFormState extends State<BodyDetailsForm> {
     text: widget.initial?.heightCm.toString(),
   );
   late final _weight = TextEditingController(
-    text: widget.initial?.weightKg.toString(),
+    // 60.0 reads better as 60.
+    text: widget.initial?.weightKg.toString().replaceFirst(RegExp(r'\.0$'), ''),
   );
 
   @override
