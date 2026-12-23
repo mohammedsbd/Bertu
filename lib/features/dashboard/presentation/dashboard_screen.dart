@@ -8,6 +8,7 @@ import '../../../core/widgets/async_view.dart';
 import '../../auth/presentation/auth_notifier.dart';
 import '../../workouts/presentation/workout_providers.dart';
 import 'dashboard_cards.dart';
+import 'day_entry_card.dart';
 import 'day_log_notifier.dart';
 import 'week_strip.dart';
 
@@ -62,7 +63,7 @@ class _Cards extends StatelessWidget {
     MetricCards(),
     NextWorkoutCard(),
   ];
-  static const _more = [WaterCard(), WeekCard()];
+  static const _more = [WaterCard(), DayEntryCard(), WeekCard()];
 
   @override
   Widget build(BuildContext context) {

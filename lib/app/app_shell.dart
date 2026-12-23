@@ -1,9 +1,14 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../features/dashboard/presentation/step_sync.dart';
+import '../features/quick_add/presentation/quick_add_sheet.dart';
 import 'spacing.dart';
+
+typedef _Place = ({IconData icon, IconData selected, String label});
 
 /// The four main places: a bottom bar on phones, a side rail on wide screens.
 class AppShell extends ConsumerWidget {
@@ -11,7 +16,10 @@ class AppShell extends ConsumerWidget {
 
   final StatefulNavigationShell shell;
 
-  static const _places = [
+  /// Where the + button goes in the bottom bar.
+  static const _addPosition = 2;
+
+  static const _places = <_Place>[
     (icon: Icons.home_outlined, selected: Icons.home, label: 'Home'),
     (
       icon: Icons.fitness_center_outlined,
@@ -29,6 +37,8 @@ class AppShell extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.watch(stepSyncProvider);
+    final colors = Theme.of(context).colorScheme;
+    void quickAdd() => unawaited(showQuickAdd(context, ref));
 
     if (MediaQuery.sizeOf(context).width >= Breakpoints.medium) {
       return Scaffold(
@@ -38,6 +48,13 @@ class AppShell extends ConsumerWidget {
               selectedIndex: shell.currentIndex,
               onDestinationSelected: _open,
               labelType: NavigationRailLabelType.all,
+              scrollable: true,
+              leading: FloatingActionButton(
+                tooltip: 'Add to today',
+                elevation: 0,
+                onPressed: quickAdd,
+                child: const Icon(Icons.add),
+              ),
               destinations: [
                 for (final place in _places)
                   NavigationRailDestination(
@@ -57,17 +74,36 @@ class AppShell extends ConsumerWidget {
     return Scaffold(
       body: shell,
       bottomNavigationBar: NavigationBar(
-        selectedIndex: shell.currentIndex,
-        onDestinationSelected: _open,
+        // The + button sits in the middle, so places after it move by one.
+        selectedIndex: shell.currentIndex < _addPosition
+            ? shell.currentIndex
+            : shell.currentIndex + 1,
+        onDestinationSelected: (position) => switch (position) {
+          _addPosition => quickAdd(),
+          < _addPosition => _open(position),
+          _ => _open(position - 1),
+        },
         destinations: [
-          for (final place in _places)
-            NavigationDestination(
-              icon: Icon(place.icon),
-              selectedIcon: Icon(place.selected),
-              label: place.label,
+          for (final place in _places.take(_addPosition)) _destination(place),
+          NavigationDestination(
+            icon: CircleAvatar(
+              radius: 16,
+              backgroundColor: colors.primary,
+              foregroundColor: colors.onPrimary,
+              child: const Icon(Icons.add),
             ),
+            label: 'Add',
+            tooltip: 'Add to today',
+          ),
+          for (final place in _places.skip(_addPosition)) _destination(place),
         ],
       ),
     );
   }
+
+  NavigationDestination _destination(_Place place) => NavigationDestination(
+    icon: Icon(place.icon),
+    selectedIcon: Icon(place.selected),
+    label: place.label,
+  );
 }

@@ -61,4 +61,7 @@ abstract interface class PhotoRepository {
   Future<String> save(Uint8List bytes);
   Future<Uint8List?> load(String id);
   Future<void> delete(String id);
+
+  /// Removes every photo of the signed-in account.
+  Future<void> deleteAll();
 }
