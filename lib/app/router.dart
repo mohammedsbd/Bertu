@@ -10,6 +10,13 @@ import '../features/onboarding/presentation/permissions_screen.dart';
 import '../features/onboarding/presentation/splash_screen.dart';
 import '../features/onboarding/presentation/your_goal_screen.dart';
 import '../features/dashboard/presentation/dashboard_screen.dart';
+import '../features/profile/presentation/devices_screen.dart';
+import '../features/profile/presentation/goals_screen.dart';
+import '../features/profile/presentation/personal_info_screen.dart';
+import '../features/profile/presentation/preferences_screen.dart';
+import '../features/profile/presentation/profile_screen.dart';
+import '../features/stats/presentation/milestone_screen.dart';
+import '../features/stats/presentation/stats_screen.dart';
 import '../features/workouts/presentation/active_session_notifier.dart';
 import '../features/workouts/presentation/summary_screen.dart';
 import '../features/workouts/presentation/tracker_screen.dart';
@@ -17,7 +24,6 @@ import '../features/workouts/presentation/workout_detail_screen.dart';
 import '../features/workouts/presentation/workouts_screen.dart';
 import 'app_shell.dart';
 import 'app_stage.dart';
-import 'coming_next_screen.dart';
 
 const _signedOutPaths = {'/intro', '/signup', '/login'};
 
@@ -87,6 +93,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) =>
             SummaryScreen(sessionId: state.pathParameters['id']!),
       ),
+      GoRoute(path: '/milestone', builder: (_, _) => const MilestoneScreen()),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => AppShell(shell: shell),
         branches: [
@@ -117,23 +124,27 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(
-                path: '/stats',
-                builder: (_, _) => const ComingNextScreen(
-                  title: 'Stats',
-                  body: 'Trends, history and milestones.',
-                ),
-              ),
+              GoRoute(path: '/stats', builder: (_, _) => const StatsScreen()),
             ],
           ),
           StatefulShellBranch(
             routes: [
               GoRoute(
                 path: '/profile',
-                builder: (_, _) => const ComingNextScreen(
-                  title: 'Profile',
-                  body: 'Personal info, goals and preferences.',
-                ),
+                builder: (_, _) => const ProfileScreen(),
+                routes: [
+                  for (final (path, screen) in const [
+                    ('info', PersonalInfoScreen()),
+                    ('goals', GoalsScreen()),
+                    ('devices', DevicesScreen()),
+                    ('preferences', PreferencesScreen()),
+                  ])
+                    GoRoute(
+                      path: path,
+                      parentNavigatorKey: rootKey,
+                      builder: (_, _) => screen,
+                    ),
+                ],
               ),
             ],
           ),
