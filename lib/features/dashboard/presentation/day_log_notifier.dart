@@ -23,7 +23,9 @@ class DayLogNotifier extends AsyncNotifier<Map<DateTime, DayLog>> {
 
   /// Changes one day. The screen updates first, then the phone saves it.
   Future<void> change(DateTime day, DayLog Function(DayLog log) edit) async {
-    final logs = await future;
+    await future;
+    // Read after waiting, so two quick changes do not overwrite each other.
+    final logs = state.requireValue;
     final changed = edit(logs[day.dateOnly] ?? DayLog(day: day));
     state = AsyncData({...logs, changed.day: changed});
     await ref.read(dayLogRepositoryProvider).save(changed);

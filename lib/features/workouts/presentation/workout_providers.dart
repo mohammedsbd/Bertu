@@ -64,13 +64,15 @@ class SessionsNotifier extends AsyncNotifier<List<WorkoutSession>> {
 
   /// Adds the session, or replaces the one with the same id.
   Future<void> save(WorkoutSession session) async {
-    final others = (await future).where((s) => s.id != session.id);
+    await future;
+    final others = state.requireValue.where((s) => s.id != session.id);
     state = AsyncData(_sorted([...others, session]));
     await ref.read(sessionRepositoryProvider).save(session);
   }
 
   Future<void> delete(String id) async {
-    state = AsyncData((await future).where((s) => s.id != id).toList());
+    await future;
+    state = AsyncData(state.requireValue.where((s) => s.id != id).toList());
     await ref.read(sessionRepositoryProvider).delete(id);
   }
 
