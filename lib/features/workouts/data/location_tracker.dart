@@ -47,6 +47,9 @@ class GpsLocationTracker implements LocationTracker {
       TargetPlatform.android => AndroidSettings(
         accuracy: accuracy,
         distanceFilter: distanceFilter,
+        // Use the phone's GPS directly. Google's location client fails when
+        // the user has "Location Accuracy" turned off.
+        forceLocationManager: true,
         foregroundNotificationConfig: const ForegroundNotificationConfig(
           notificationTitle: 'Workout in progress',
           notificationText: 'Stride is measuring your route.',
