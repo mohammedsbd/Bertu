@@ -83,6 +83,7 @@ final historyProvider = Provider<ActivityHistory>(
 );
 
 /// A workout that fits the user's goal and was not done recently.
+/// Easier workouts come first, so beginners do not start with a hard one.
 final suggestedWorkoutProvider = Provider<Workout?>((ref) {
   final workouts = ref.watch(workoutsProvider).value ?? const [];
   final sessions = ref.watch(historyProvider).sessions;
@@ -98,7 +99,8 @@ final suggestedWorkoutProvider = Provider<Workout?>((ref) {
     return position == -1 ? sessions.length : position;
   }
 
-  final fitting = workouts.where((w) => w.category == category);
+  final fitting = workouts.where((w) => w.category == category).toList()
+    ..sort((a, b) => a.level.index.compareTo(b.level.index));
   return fitting.fold<Workout?>(
     null,
     (best, w) => best == null || lastDone(w) > lastDone(best) ? w : best,

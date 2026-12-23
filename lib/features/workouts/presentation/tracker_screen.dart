@@ -210,6 +210,13 @@ class _StepCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final colors = Theme.of(context).colorScheme;
+    // Big enough to read with the phone on the floor.
+    final bigNumber = switch (session.step) {
+      ExerciseStep(:final exercise) when exercise.reps != null =>
+        '${exercise.reps} reps',
+      null => null,
+      _ => session.stepLeft?.clock,
+    };
     final (title, hint) = switch (session.step) {
       ExerciseStep(:final exercise) => (exercise.name, exercise.tip),
       RestStep() => ('Rest', 'Next: ${session.nextExercise?.exercise.name}'),
@@ -234,6 +241,8 @@ class _StepCard extends StatelessWidget {
                   style: text.headlineSmall,
                   textAlign: TextAlign.center,
                 ),
+                if (bigNumber != null)
+                  FittedBox(child: Text(bigNumber, style: text.displayMedium)),
                 Text(hint, textAlign: TextAlign.center),
               ],
             ),
@@ -287,30 +296,34 @@ class _Numbers extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return StatRow(
-      children: switch (session.step) {
-        ExerciseStep(:final exercise, :final setNumber) => [
-          StatCard(label: 'Set', value: '$setNumber of ${exercise.sets}'),
-          switch (session.stepLeft) {
-            final left? => StatCard(label: 'Time left', value: left.clock),
-            null => StatCard(label: 'Reps', value: '${exercise.reps}'),
-          },
-        ],
-        RestStep() => [
-          StatCard(label: 'Sets done', value: '${session.setsDone}'),
-          StatCard(label: 'Rest left', value: session.stepLeft!.clock),
-        ],
-        null when session.allStepsDone => [
-          StatCard(label: 'Sets done', value: '${session.setsDone}'),
-        ],
-        null => [
+    if (session.workout is OutdoorWorkout) {
+      return StatRow(
+        children: [
           StatCard(label: 'Distance', value: session.distanceMeters.round().km),
           StatCard(
             label: 'Pace per km',
             value: paceText(session.elapsed, session.distanceMeters),
           ),
         ],
-      },
+      );
+    }
+    // During a rest, show the set that comes next.
+    final set = switch (session.step) {
+      final ExerciseStep step => step,
+      _ => session.nextExercise,
+    };
+    return StatRow(
+      children: [
+        if (set != null)
+          StatCard(
+            label: session.step is RestStep ? 'Next set' : 'Set',
+            value: '${set.setNumber} of ${set.exercise.sets}',
+          ),
+        StatCard(
+          label: 'All sets done',
+          value: '${session.setsDone} of ${session.setCount}',
+        ),
+      ],
     );
   }
 }

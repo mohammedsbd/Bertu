@@ -46,6 +46,8 @@ class ActiveSession {
   ExerciseStep? get nextExercise =>
       steps.skip(stepIndex + 1).whereType<ExerciseStep>().firstOrNull;
 
+  int get setCount => steps.whereType<ExerciseStep>().length;
+
   bool get allStepsDone => steps.isNotEmpty && stepIndex >= steps.length;
 
   int get setsDone => steps.take(stepIndex).whereType<ExerciseStep>().length;
