@@ -57,6 +57,13 @@ void main() {
     });
   });
 
+  test('distance between two points', () {
+    const bits = (lat: 9.0108, lng: 38.7613);
+    const oneMinuteNorth = (lat: 9.0108 + 1 / 60, lng: 38.7613);
+    // One minute of latitude is one nautical mile, about 1,853 m.
+    expect(metersBetween(bits, oneMinuteNorth), closeTo(1853, 3));
+  });
+
   test('a routine becomes sets with rests between them', () {
     const workout = RoutineWorkout(
       id: 'w',

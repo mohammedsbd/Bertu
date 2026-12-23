@@ -38,3 +38,11 @@ extension DateText on DateTime {
 
   String get time => DateFormat.Hm().format(this);
 }
+
+/// Minutes per kilometre, such as `6:12`. A dash until there is enough data.
+String paceText(Duration time, double meters) {
+  if (meters < 50) return '–';
+  final perKm = Duration(seconds: (time.inSeconds * 1000 / meters).round());
+  final seconds = (perKm.inSeconds % 60).toString().padLeft(2, '0');
+  return '${perKm.inMinutes}:$seconds';
+}

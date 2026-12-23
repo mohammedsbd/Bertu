@@ -7,6 +7,7 @@ export 'src/milestones.dart';
 export 'src/profile.dart';
 export 'src/repositories.dart';
 export 'src/result.dart';
+export 'src/route.dart';
 export 'src/step_counting.dart';
 export 'src/workout.dart';
 export 'src/workout_session.dart';
