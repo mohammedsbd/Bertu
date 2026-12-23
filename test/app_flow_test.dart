@@ -1,17 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:stride/core/storage/user_store.dart';
-import 'package:stride/features/auth/data/local_auth_repository.dart';
 
 import 'helpers.dart';
-
-/// A phone where a guest has already finished onboarding.
-Future<MemoryStore> readyStore() async {
-  final store = MemoryStore();
-  await LocalAuthRepository(store).continueAsGuest();
-  await UserStore(store, 'guest').write('profile', testProfile.toJson());
-  return store;
-}
 
 void main() {
   testWidgets('a new user goes from the intro to the dashboard', (
@@ -47,7 +37,7 @@ void main() {
   testWidgets('a workout shows up on the dashboard', (tester) async {
     await tester.openApp(store: await readyStore());
 
-    await tester.tapText('Workouts');
+    await tester.openTab('Workouts');
     expect(find.text('0 of 4 workouts'), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'desk');
     await tester.settle();
@@ -81,6 +71,88 @@ void main() {
     expect(find.text('0 of 10 glasses'), findsOneWidget);
   });
 
+  testWidgets('quick add saves water, weight and a note to today', (
+    tester,
+  ) async {
+    await tester.openApp(store: await readyStore());
+
+    await tester.quickAdd('Water');
+    expect(find.text('1 of 10 glasses'), findsOneWidget);
+    await tester.tapText('Undo');
+    expect(find.text('0 of 10 glasses'), findsOneWidget);
+
+    await tester.quickAdd('Weight');
+    await tester.enterText(find.byType(TextField), '5');
+    await tester.tapText('Save');
+    expect(find.text('Enter a number from 30 to 300'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), '61.5');
+    await tester.tapText('Save');
+    expect(find.text('Weight: 61.5 kg'), findsOneWidget);
+
+    await tester.quickAdd('Note');
+    await tester.enterText(find.byType(TextField), 'Slept well');
+    await tester.tapText('Save');
+    expect(find.text('Slept well'), findsOneWidget);
+  });
+
+  testWidgets('a milestone is celebrated once', (tester) async {
+    await tester.openApp(store: await readyStore(workouts: 5));
+
+    await tester.openTab('Stats');
+    await tester.tapText('You reached 5 workouts');
+    expect(find.text('5 workouts'), findsOneWidget);
+    expect(find.text('5 days'), findsOneWidget);
+    await tester.tapText('Set your next goal');
+    await tester.tapText('Save goals');
+
+    expect(find.text('You reached 5 workouts'), findsNothing);
+    expect(find.text('5 of 10 workouts'), findsOneWidget);
+  });
+
+  testWidgets('a deleted workout can be brought back', (tester) async {
+    await tester.openApp(store: await readyStore(workouts: 1));
+    await tester.openTab('Stats');
+    await tester.scrollUntilVisible(
+      find.text('Run'),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tapText('Run');
+    await tester.tapText('Delete workout');
+    expect(find.text('No workouts yet'), findsOneWidget);
+
+    await tester.tapText('Undo');
+    expect(find.text('Workouts'), findsWidgets);
+    expect(find.text('No workouts yet'), findsNothing);
+  });
+
+  testWidgets('logging out returns to the intro and keeps the data', (
+    tester,
+  ) async {
+    await tester.openApp(store: await readyStore(workouts: 2));
+    await tester.openTab('Profile');
+    await tester.tapText('Personal info');
+    await tester.tapButton('Log out');
+    await tester.tapButton('Log out');
+    expect(find.text('Your day at a glance'), findsOneWidget);
+
+    await tester.tapText('Skip');
+    await tester.tapText('Continue without an account');
+    expect(find.text('2 days'), findsOneWidget);
+  });
+
+  testWidgets('deleting the account removes the data', (tester) async {
+    final store = await readyStore(workouts: 2);
+    await tester.openApp(store: store);
+    await tester.openTab('Profile');
+    await tester.tapText('Personal info');
+    await tester.tapText('Delete account');
+    await tester.tapText('Delete everything');
+
+    expect(find.text('Your day at a glance'), findsOneWidget);
+    expect(store.keys, isEmpty);
+  });
+
   // An overflow anywhere makes these tests fail.
   for (final (width, height) in [
     (360, 640),
@@ -93,7 +165,7 @@ void main() {
         tester,
       ) async {
         await tester.openApp(
-          store: await readyStore(),
+          store: await readyStore(workouts: 5),
           size: Size(width.toDouble(), height.toDouble()),
           textScale: textScale,
         );
@@ -101,10 +173,24 @@ void main() {
           find.byType(NavigationRail),
           width >= 600 ? findsOneWidget : findsNothing,
         );
-        await tester.tapText('Workouts');
-        await tester.tapText('Stats');
-        await tester.tapText('Profile');
-        await tester.tapText('Workouts');
+        await tester.openTab('Workouts');
+        await tester.openTab('Stats');
+        await tester.tapText('Month');
+        await tester.tapText('Year');
+        await tester.openTab('Profile');
+        for (final page in const [
+          'Personal info',
+          'Goals',
+          'Connected devices',
+          'Preferences',
+        ]) {
+          await tester.tapText(page);
+          await tester.pageBack();
+          await tester.settle();
+        }
+        await tester.quickAdd('Note');
+        await tester.tapText('Cancel');
+        await tester.openTab('Workouts');
         await tester.enterText(find.byType(TextField), 'desk');
         await tester.settle();
         await tester.dragUntilVisible(
