@@ -6,6 +6,10 @@ version: 0.1.0+1
 environment:
   sdk: ^3.14.3
 
+# One `flutter pub get` also prepares the domain package.
+workspace:
+  - packages/stride_domain
+
 dependencies:
   crypto: ^3.0.8
   fl_chart: ^1.3.2
