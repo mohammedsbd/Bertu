@@ -12,6 +12,22 @@ ThemeData buildTheme(Brightness brightness) {
         brightness: brightness,
         dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
       ).copyWith(
+        primary: isLight ? _seed : null,
+        // The second ring. Green next to blue stays clear for colour-blind users.
+        tertiary: isLight ? const Color(0xFF0B8A6F) : const Color(0xFF5FD4B5),
+        // Quiet tints for selected chips and highlighted cards.
+        primaryContainer: isLight
+            ? const Color(0xFFDFE7FC)
+            : const Color(0xFF24345F),
+        onPrimaryContainer: isLight
+            ? const Color(0xFF122B6B)
+            : const Color(0xFFDFE7FC),
+        secondaryContainer: isLight
+            ? const Color(0xFFDFE7FC)
+            : const Color(0xFF24345F),
+        onSecondaryContainer: isLight
+            ? const Color(0xFF122B6B)
+            : const Color(0xFFDFE7FC),
         surface: isLight ? const Color(0xFFFFFFFF) : const Color(0xFF131416),
         surfaceContainerLow: isLight
             ? const Color(0xFFF4F5F7)
@@ -76,6 +92,9 @@ ThemeData buildTheme(Brightness brightness) {
     ),
     inputDecorationTheme: InputDecorationThemeData(
       border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
+    ),
+    progressIndicatorTheme: ProgressIndicatorThemeData(
+      linearTrackColor: colors.surfaceContainerHighest,
     ),
     chipTheme: ChipThemeData(
       shape: const StadiumBorder(),
