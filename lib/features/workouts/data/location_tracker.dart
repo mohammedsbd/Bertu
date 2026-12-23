@@ -54,6 +54,10 @@ class GpsLocationTracker implements LocationTracker {
           notificationTitle: 'Workout in progress',
           notificationText: 'Stride is measuring your route.',
           notificationChannelName: 'Outdoor workouts',
+          notificationIcon: AndroidResource(
+            name: 'ic_notification',
+            defType: 'drawable',
+          ),
           setOngoing: true,
         ),
       ),
