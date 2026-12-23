@@ -92,6 +92,7 @@ class BodyDetailsFormState extends State<BodyDetailsForm> {
             min: 30,
             max: 300,
             decimal: true,
+            isLast: true,
           ),
         ],
       ),
@@ -107,6 +108,7 @@ class _NumberField extends StatelessWidget {
     required this.min,
     required this.max,
     this.decimal = false,
+    this.isLast = false,
   });
 
   final TextEditingController controller;
@@ -115,6 +117,7 @@ class _NumberField extends StatelessWidget {
   final int min;
   final int max;
   final bool decimal;
+  final bool isLast;
 
   @override
   Widget build(BuildContext context) {
@@ -122,7 +125,7 @@ class _NumberField extends StatelessWidget {
       controller: controller,
       decoration: InputDecoration(labelText: label, suffixText: unit),
       keyboardType: TextInputType.numberWithOptions(decimal: decimal),
-      textInputAction: TextInputAction.next,
+      textInputAction: isLast ? TextInputAction.done : TextInputAction.next,
       inputFormatters: [
         FilteringTextInputFormatter.allow(
           decimal ? RegExp(r'^\d*\.?\d*') : RegExp(r'\d'),

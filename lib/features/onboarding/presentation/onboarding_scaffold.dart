@@ -41,23 +41,18 @@ class OnboardingScaffold extends StatelessWidget {
           ),
         ),
       ),
-      body: CenteredPage(child: child),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.m),
-          child: Center(
-            heightFactor: 1,
-            child: ConstrainedBox(
+      // The button is part of the body, so it moves up with the keyboard.
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(child: CenteredPage(child: child)),
+            Container(
               constraints: const BoxConstraints(maxWidth: 480),
-              child: SizedBox(
-                width: double.infinity,
-                child: FilledButton(
-                  onPressed: onNext,
-                  child: Text(buttonLabel),
-                ),
-              ),
+              width: double.infinity,
+              padding: const EdgeInsets.all(AppSpacing.m),
+              child: FilledButton(onPressed: onNext, child: Text(buttonLabel)),
             ),
-          ),
+          ],
         ),
       ),
     );
