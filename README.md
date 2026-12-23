@@ -2,28 +2,44 @@
 
 Stride is a simple fitness tracker for Android, iOS and the web, built with
 Flutter. You set a goal, follow a workout set by set or track a walk with GPS, and
-see how your day is going. It works offline.
+see your day and your trends. It works offline.
 
 Group project for SE331 Mobile Application Development, BITS College.
 
-| Goal | Dashboard | Workouts | Live tracker | Summary |
-|---|---|---|---|---|
-| ![Goal](docs/screenshots/goal.png) | ![Dashboard](docs/screenshots/dashboard.png) | ![Workouts](docs/screenshots/workouts.png) | ![Tracker](docs/screenshots/tracker.png) | ![Summary](docs/screenshots/summary.png) |
+| Dashboard | Workouts | Live tracker | Stats |
+|---|---|---|---|
+| ![Dashboard](docs/screenshots/dashboard.png) | ![Workouts](docs/screenshots/workouts.png) | ![Tracker](docs/screenshots/tracker.png) | ![Stats](docs/screenshots/stats.png) |
 
-## Progress
+| Quick add | Milestone | Profile | Dark theme |
+|---|---|---|---|
+| ![Quick add](docs/screenshots/quick-add.png) | ![Milestone](docs/screenshots/milestone.png) | ![Profile](docs/screenshots/profile.png) | ![Dark](docs/screenshots/dark.png) |
 
-The screens follow our [wireframe](docs/design/wireframe.pdf) and
-[user flow](docs/design/userflow.jpg).
+The screenshots use made-up data.
 
-| Screens | Status |
+## What it does
+
+- **Start:** create an account or continue without one, then set your body details,
+  goal and permissions. Every permission is optional.
+- **Dashboard:** active minutes, steps, calories, distance, streak, water and your
+  next workout, for any day of this week.
+- **Workouts:** search and filter, read the exercises, then follow a timer with sets
+  and rests. Walks, runs and rides measure distance with GPS.
+- **Quick add:** the + button saves a photo, water, weight, steps or a note.
+- **Stats:** active minutes by week, month or year, weight, past workouts and
+  milestones.
+- **Profile:** personal info, goals, permissions, light or dark theme and a daily
+  reminder.
+
+The screens follow our [wireframe](docs/design/wireframe.pdf),
+[user flow](docs/design/userflow.jpg) and the answers to our
+[interview questions](docs/design/interview-questions.pdf).
+
+## Branches
+
+| Branch | Content |
 |---|---|
-| Splash, intro, sign up, log in, about you, goal, permissions | Done |
-| Dashboard | Done |
-| Workout list, detail, live tracker, summary | Done |
-| Stats, history, milestones | Next |
-| Quick add with camera | Next |
-| Profile, goals, devices, preferences | Next |
-| NestJS server | Later |
+| `main` | The complete app |
+| `progress` | An earlier stage: onboarding, dashboard and workouts work; stats and profile are not built yet |
 
 ## Install and run
 
@@ -47,6 +63,24 @@ flutter run
 its tools and can take several minutes. To try it in a browser, use
 `flutter run -d chrome`. Browsers have no step counter or reminders.
 
+To make an app file you can install on a phone:
+
+```bash
+flutter build apk --release
+```
+
+The file is `build/app/outputs/flutter-apk/app-release.apk`. It is signed with
+Flutter's debug key, which is fine for testing but not for the Play Store.
+
+### If something goes wrong
+
+| Problem | Try |
+|---|---|
+| "requires compileSdk 37" or a missing SDK platform | Install Android SDK Platform 37 in Android Studio, under SDK Manager |
+| "No supported devices connected" | Start an emulator, or allow USB debugging on the phone |
+| Strange build errors after switching branches | `flutter clean`, then `flutter pub get` |
+| Steps stay at 0 | Emulators have no step sensor. Use a real phone, or add steps with the + button |
+
 The iOS folder is set up, but we have not tested it, because that needs a Mac.
 
 ## Check your code
@@ -64,13 +98,15 @@ flutter test
 lib/
   main.dart          opens storage and starts the app
   app/               router, theme, spacing, app shell
-  core/              storage, permissions, clock and shared widgets
+  core/              storage, permissions, reminders, clock and shared widgets
   features/
     auth/            accounts: sign up, log in, guest
     onboarding/      splash, intro and the three setup steps
-    dashboard/       today's rings, water, week chart, step counter
+    dashboard/       today's rings, water, photos, step counter
     workouts/        list, detail, live tracker, summary
-    profile/         body details and targets
+    quick_add/       the sheet behind the + button
+    stats/           charts, history, milestones
+    profile/         personal info, goals, devices, preferences
 packages/
   stride_domain/     entities, rules and repository interfaces in pure Dart
 test/                app tests
@@ -102,6 +138,8 @@ workout: `workout_detail_screen.dart`, `active_session_notifier.dart`,
 | `geolocator` | Distance on outdoor workouts |
 | `pedometer` | Steps |
 | `permission_handler` | Asking for permissions |
+| `flutter_local_notifications` | The daily reminder |
+| `image_picker` | Photos |
 | `fl_chart` | Charts |
 
 Our code imports `package:material_ui/material_ui.dart`, not
@@ -118,6 +156,14 @@ Each important choice has a one-page record with the options we compared:
 3. [Local data first](docs/adr/003-local-data-first.md)
 4. [Navigation](docs/adr/004-navigation.md)
 5. [Testing](docs/adr/005-testing.md)
+
+## The server
+
+The app saves everything on the phone for now. Our NestJS server comes later, and
+[docs/api-contract.md](docs/api-contract.md) describes the endpoints it needs. To
+connect it, write a class that implements an interface from
+`packages/stride_domain/lib/src/repositories.dart`, and return it from that
+repository's provider. The screens stay the same.
 
 ## Known limits
 

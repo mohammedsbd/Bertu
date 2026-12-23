@@ -34,6 +34,7 @@ repository interfaces in
 | POST | `/photos` | multipart file | `{ id }` | `PhotoRepository.save` |
 | GET | `/photos/:id` | | image bytes | `PhotoRepository.load` |
 | DELETE | `/photos/:id` | | 204 | `PhotoRepository.delete` |
+| DELETE | `/photos` | | 204, and removes all the user's photos | `PhotoRepository.deleteAll` |
 
 `PUT` with an id chosen by the app is safe to send twice. That matters when the
 network drops and the app tries again.
