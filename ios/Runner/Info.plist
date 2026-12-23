@@ -6,6 +6,18 @@
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Take progress photos for your day.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Add progress photos to your day.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Measure distance on walks, runs and rides.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>Count your steps.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+	</array>
 	<key>CFBundleDisplayName</key>
 	<string>Stride</string>
 	<key>CFBundleExecutable</key>
