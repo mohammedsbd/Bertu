@@ -9,7 +9,15 @@ import '../features/onboarding/presentation/intro_screen.dart';
 import '../features/onboarding/presentation/permissions_screen.dart';
 import '../features/onboarding/presentation/splash_screen.dart';
 import '../features/onboarding/presentation/your_goal_screen.dart';
+import '../features/dashboard/presentation/dashboard_screen.dart';
+import '../features/workouts/presentation/active_session_notifier.dart';
+import '../features/workouts/presentation/summary_screen.dart';
+import '../features/workouts/presentation/tracker_screen.dart';
+import '../features/workouts/presentation/workout_detail_screen.dart';
+import '../features/workouts/presentation/workouts_screen.dart';
+import 'app_shell.dart';
 import 'app_stage.dart';
+import 'coming_next_screen.dart';
 
 const _signedOutPaths = {'/intro', '/signup', '/login'};
 
@@ -44,7 +52,9 @@ final routerProvider = Provider<GoRouter>((ref) {
   final stage = ValueNotifier(ref.read(appStageProvider));
   ref.listen(appStageProvider, (_, next) => stage.value = next);
 
+  final rootKey = GlobalKey<NavigatorState>();
   final router = GoRouter(
+    navigatorKey: rootKey,
     initialLocation: '/splash',
     refreshListenable: stage,
     redirect: (context, state) => redirectFor(stage.value, state.uri),
@@ -65,7 +75,70 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/onboarding/permissions',
         builder: (_, _) => const PermissionsScreen(),
       ),
-      GoRoute(path: '/home', builder: (_, _) => const Placeholder()),
+      GoRoute(
+        path: '/session',
+        // Nothing is running after a restart, so there is nothing to show.
+        redirect: (_, _) =>
+            ref.read(activeSessionProvider) == null ? '/workouts' : null,
+        builder: (_, _) => const TrackerScreen(),
+      ),
+      GoRoute(
+        path: '/summary/:id',
+        builder: (_, state) =>
+            SummaryScreen(sessionId: state.pathParameters['id']!),
+      ),
+      StatefulShellRoute.indexedStack(
+        builder: (_, _, shell) => AppShell(shell: shell),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/home',
+                builder: (_, _) => const DashboardScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/workouts',
+                builder: (_, _) => const WorkoutsScreen(),
+                routes: [
+                  GoRoute(
+                    path: ':id',
+                    // Covers the bottom bar, as in the wireframe.
+                    parentNavigatorKey: rootKey,
+                    builder: (_, state) =>
+                        WorkoutDetailScreen(id: state.pathParameters['id']!),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/stats',
+                builder: (_, _) => const ComingNextScreen(
+                  title: 'Stats',
+                  body: 'Trends, history and milestones.',
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/profile',
+                builder: (_, _) => const ComingNextScreen(
+                  title: 'Profile',
+                  body: 'Personal info, goals and preferences.',
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
     ],
   );
   ref.onDispose(() {
