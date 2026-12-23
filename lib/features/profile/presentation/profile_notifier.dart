@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:stride_domain/stride_domain.dart';
 
 import '../../auth/presentation/auth_notifier.dart';
+import '../../dashboard/data/hive_photo_repository.dart';
 import '../data/local_profile_repository.dart';
 
 final profileRepositoryProvider = Provider<ProfileRepository>(
@@ -29,6 +30,12 @@ class ProfileNotifier extends AsyncNotifier<Profile?> {
   Future<void> saveTargets(Targets targets) async {
     final profile = state.value;
     if (profile != null) await save(profile.copyWith(targets: targets));
+  }
+
+  /// Removes the account with everything it saved, photos included.
+  Future<void> deleteAccount() async {
+    await ref.read(photoRepositoryProvider).deleteAll();
+    await ref.read(authProvider.notifier).deleteAccount();
   }
 }
 
