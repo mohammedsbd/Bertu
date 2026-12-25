@@ -4,7 +4,7 @@ import '../../../app/spacing.dart';
 import '../../../core/permissions/permission_list.dart';
 import '../../../core/widgets/centered_page.dart';
 
-/// The parts of the phone that Stride may use.
+/// The parts of the phone that Bertu may use.
 class DevicesScreen extends StatelessWidget {
   const DevicesScreen({super.key});
 

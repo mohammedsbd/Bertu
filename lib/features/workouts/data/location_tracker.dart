@@ -52,7 +52,7 @@ class GpsLocationTracker implements LocationTracker {
         forceLocationManager: true,
         foregroundNotificationConfig: const ForegroundNotificationConfig(
           notificationTitle: 'Workout in progress',
-          notificationText: 'Stride is measuring your route.',
+          notificationText: 'Bertu is measuring your route.',
           notificationChannelName: 'Outdoor workouts',
           notificationIcon: AndroidResource(
             name: 'ic_notification',

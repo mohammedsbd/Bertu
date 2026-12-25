@@ -151,7 +151,7 @@ extension AppTester on WidgetTester {
     await pumpWidget(
       ProviderScope(
         overrides: testOverrides(store: store),
-        child: const StrideApp(),
+        child: const BertuApp(),
       ),
     );
     await settle();

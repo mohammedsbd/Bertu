@@ -20,7 +20,7 @@ class PermissionsScreen extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: AppSpacing.m,
         children: [
-          Text('Turn on what you want to use. Stride works without them too.'),
+          Text('Turn on what you want to use. Bertu works without them too.'),
           PermissionList(),
         ],
       ),

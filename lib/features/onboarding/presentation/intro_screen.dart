@@ -26,7 +26,7 @@ class _IntroScreenState extends State<IntroScreen> {
     (
       picture: _TimerPicture(),
       title: 'Follow along, set by set',
-      body: 'Stride times your sets and rests, and tracks your route outside.',
+      body: 'Bertu times your sets and rests, and tracks your route outside.',
     ),
     (
       picture: _BarsPicture(),

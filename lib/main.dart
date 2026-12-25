@@ -14,7 +14,7 @@ Future<void> main() async {
   runApp(
     ProviderScope(
       overrides: [keyValueStoreProvider.overrideWithValue(store)],
-      child: const StrideApp(),
+      child: const BertuApp(),
     ),
   );
 }

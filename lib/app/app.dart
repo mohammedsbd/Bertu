@@ -6,14 +6,14 @@ import '../features/profile/presentation/reminder_sync.dart';
 import 'router.dart';
 import 'theme.dart';
 
-class StrideApp extends ConsumerWidget {
-  const StrideApp({super.key});
+class BertuApp extends ConsumerWidget {
+  const BertuApp({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.watch(reminderSyncProvider);
     return MaterialApp.router(
-      title: 'Stride',
+      title: 'Bertu',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(Brightness.light),
       darkTheme: buildTheme(Brightness.dark),

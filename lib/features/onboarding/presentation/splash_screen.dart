@@ -20,7 +20,7 @@ class SplashScreen extends ConsumerWidget {
           spacing: AppSpacing.l,
           children: [
             Image.asset('assets/logo.png', width: 96, height: 96),
-            Text('Stride', style: Theme.of(context).textTheme.headlineSmall),
+            Text('Bertu', style: Theme.of(context).textTheme.headlineSmall),
             if (failed) ...[
               const Text('We could not open your data.'),
               FilledButton(

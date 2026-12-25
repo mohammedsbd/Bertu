@@ -1,5 +1,5 @@
 name: stride_domain
-description: Entities, rules and repository interfaces for Stride. Pure Dart, no Flutter.
+description: Entities, rules and repository interfaces for Bertu. Pure Dart, no Flutter.
 publish_to: none
 version: 0.1.0
 

@@ -127,7 +127,7 @@ class _Details extends ConsumerWidget {
                 leading: Icon(Icons.location_on_outlined),
                 title: Text('Uses your location'),
                 subtitle: Text(
-                  'Only while the workout runs. Without it, Stride still '
+                  'Only while the workout runs. Without it, Bertu still '
                   'times your workout.',
                 ),
               ),

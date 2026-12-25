@@ -11,7 +11,7 @@ import 'day_log_notifier.dart';
 
 /// Adds steps from the phone's sensor to today's log while the app is open.
 ///
-/// The sensor keeps counting when Stride is closed, so the missing steps are
+/// The sensor keeps counting when Bertu is closed, so the missing steps are
 /// added the next time the app opens.
 final stepSyncProvider = Provider<void>((ref) {
   final allowed = ref.watch(
