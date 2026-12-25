@@ -43,7 +43,9 @@ class ProfileScreen extends ConsumerWidget {
                   ? const Icon(Icons.person, size: 40)
                   : Text(
                       name.characters.first.toUpperCase(),
-                      style: text.headlineSmall,
+                      style: text.headlineSmall?.copyWith(
+                        color: colors.onPrimaryContainer,
+                      ),
                     ),
             ),
             const SizedBox(height: AppSpacing.s),
