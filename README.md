@@ -1,8 +1,12 @@
-# Stride
+# Bertu
 
-Stride is a simple fitness tracker for Android, iOS and the web, built with
+Bertu is a simple fitness tracker for Android, iOS and the web, built with
 Flutter. You set a goal, follow a workout set by set or track a walk with GPS, and
 see your day and your trends. It works offline.
+
+Bertu (በርቱ) is Amharic for "keep it up", said to a group. The logo shows someone
+saying it. The app was first called Stride, so the code still uses `stride`
+in its package names and app id.
 
 Group project for SE331 Mobile Application Development, BITS College.
 
@@ -39,7 +43,7 @@ The screens follow our [wireframe](docs/design/wireframe.pdf),
 | Branch | Content |
 |---|---|
 | `main` | The complete app |
-| `progress` | An earlier stage: onboarding, dashboard and workouts work; stats and profile are not built yet |
+| `progress` | A basic version: account, goal, home screen and workout list. No timer, stats or profile |
 
 ## Install and run
 
@@ -53,8 +57,8 @@ You need:
 Then:
 
 ```bash
-git clone <repository-url>
-cd stride
+git clone https://github.com/mohammedsbd/FLutter-Fitness-app.git
+cd FLutter-Fitness-app
 flutter pub get
 flutter run
 ```
