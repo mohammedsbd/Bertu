@@ -152,18 +152,8 @@ class _ExerciseCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
-              spacing: AppSpacing.s,
-              children: [
-                Expanded(
-                  child: Text(
-                    exercise.name,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                ),
-                Text(exercise.summary),
-              ],
-            ),
+            Text(exercise.name, style: Theme.of(context).textTheme.titleMedium),
+            Text(exercise.summary),
             Text(exercise.tip, style: Theme.of(context).textTheme.bodySmall),
           ],
         ),
