@@ -237,9 +237,11 @@ class _DayDot extends StatelessWidget {
   Widget build(BuildContext context) {
     return CircleAvatar(
       radius: 16,
-      backgroundColor: active ? colors.primary : colors.surfaceContainerHighest,
+      backgroundColor: active
+          ? colors.primaryContainer
+          : colors.surfaceContainerHighest,
       child: active
-          ? Icon(Icons.check, size: 16, color: colors.onPrimary)
+          ? Icon(Icons.check, size: 16, color: colors.onPrimaryContainer)
           : Text(letter, style: Theme.of(context).textTheme.bodySmall),
     );
   }

@@ -94,7 +94,7 @@ class _Details extends ConsumerWidget {
           height: 160,
           decoration: BoxDecoration(
             color: colors.primaryContainer,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppRadius.m),
           ),
           child: Icon(workout.icon, size: 72, color: colors.onPrimaryContainer),
         ),

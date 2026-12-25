@@ -109,8 +109,12 @@ class _SummaryState extends ConsumerState<_Summary> {
           const SizedBox(height: AppSpacing.l),
           CircleAvatar(
             radius: 40,
-            backgroundColor: colors.primary,
-            child: Icon(Icons.check, size: 40, color: colors.onPrimary),
+            backgroundColor: colors.primaryContainer,
+            child: Icon(
+              Icons.check,
+              size: 40,
+              color: colors.onPrimaryContainer,
+            ),
           ),
           const SizedBox(height: AppSpacing.m),
           Text(

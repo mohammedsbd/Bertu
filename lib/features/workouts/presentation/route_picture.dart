@@ -20,7 +20,11 @@ class RoutePicture extends StatelessWidget {
         padding: const EdgeInsets.all(AppSpacing.l),
         child: CustomPaint(
           size: Size.infinite,
-          painter: _RoutePainter(route, colors.primary, colors.onSurface),
+          painter: _RoutePainter(
+            route,
+            colors.onSurface,
+            colors.primaryContainer,
+          ),
         ),
       ),
     );
@@ -76,7 +80,7 @@ class _RoutePainter extends CustomPainter {
         paint,
       );
     }
-    canvas.drawCircle(place(points.last), 7, Paint()..color = positionColor);
+    canvas.drawCircle(place(points.last), 9, Paint()..color = positionColor);
   }
 
   @override

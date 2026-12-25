@@ -1,52 +1,71 @@
 import 'package:material_ui/material_ui.dart';
 
-const _seed = Color(0xFF2456D6);
+import 'spacing.dart';
+
+// Three colours: black, white and the yellow of the Meskel flower.
+// Black is for things you press. Yellow marks what is yours or selected.
+const _yellow = Color(0xFFFFC91F);
+const _black = Color(0xFF171717);
+const _white = Color(0xFFFFFFFF);
+
+const _light = ColorScheme(
+  brightness: Brightness.light,
+  primary: _black,
+  onPrimary: _white,
+  primaryContainer: _yellow,
+  onPrimaryContainer: _black,
+  secondary: _black,
+  onSecondary: _white,
+  secondaryContainer: _yellow,
+  onSecondaryContainer: _black,
+  // The second ring.
+  tertiary: _yellow,
+  onTertiary: _black,
+  error: Color(0xFFB3261E),
+  onError: _white,
+  surface: _white,
+  onSurface: _black,
+  onSurfaceVariant: Color(0xFF5C5C5C),
+  surfaceContainerLow: Color(0xFFF3F3F3),
+  surfaceContainer: _white,
+  surfaceContainerHigh: Color(0xFFF3F3F3),
+  surfaceContainerHighest: Color(0xFFE2E2E2),
+  outline: Color(0xFF767676),
+  outlineVariant: Color(0xFFD6D6D6),
+);
+
+/// On a black screen the buttons turn yellow, so they still stand out.
+const _dark = ColorScheme(
+  brightness: Brightness.dark,
+  primary: _yellow,
+  onPrimary: _black,
+  primaryContainer: _yellow,
+  onPrimaryContainer: _black,
+  secondary: _yellow,
+  onSecondary: _black,
+  secondaryContainer: _yellow,
+  onSecondaryContainer: _black,
+  tertiary: _white,
+  onTertiary: _black,
+  error: Color(0xFFF2B8B5),
+  onError: _black,
+  surface: _black,
+  onSurface: Color(0xFFF2F2F2),
+  onSurfaceVariant: Color(0xFFB0B0B0),
+  surfaceContainerLow: Color(0xFF242424),
+  surfaceContainer: _black,
+  surfaceContainerHigh: Color(0xFF242424),
+  surfaceContainerHighest: Color(0xFF3A3A3A),
+  outline: Color(0xFF8C8C8C),
+  outlineVariant: Color(0xFF444444),
+);
 
 ThemeData buildTheme(Brightness brightness) {
-  final isLight = brightness == Brightness.light;
-
-  // One accent colour. Surfaces stay neutral so the main action stands out.
-  final colors =
-      ColorScheme.fromSeed(
-        seedColor: _seed,
-        brightness: brightness,
-        dynamicSchemeVariant: DynamicSchemeVariant.fidelity,
-      ).copyWith(
-        primary: isLight ? _seed : null,
-        // The second ring. Green next to blue stays clear for colour-blind users.
-        tertiary: isLight ? const Color(0xFF0B8A6F) : const Color(0xFF5FD4B5),
-        // Quiet tints for selected chips and highlighted cards.
-        primaryContainer: isLight
-            ? const Color(0xFFDFE7FC)
-            : const Color(0xFF24345F),
-        onPrimaryContainer: isLight
-            ? const Color(0xFF122B6B)
-            : const Color(0xFFDFE7FC),
-        secondaryContainer: isLight
-            ? const Color(0xFFDFE7FC)
-            : const Color(0xFF24345F),
-        onSecondaryContainer: isLight
-            ? const Color(0xFF122B6B)
-            : const Color(0xFFDFE7FC),
-        surface: isLight ? const Color(0xFFFFFFFF) : const Color(0xFF131416),
-        surfaceContainerLow: isLight
-            ? const Color(0xFFF4F5F7)
-            : const Color(0xFF1C1E21),
-        surfaceContainer: isLight
-            ? const Color(0xFFF4F5F7)
-            : const Color(0xFF1C1E21),
-        surfaceContainerHigh: isLight
-            ? const Color(0xFFF4F5F7)
-            : const Color(0xFF26292D),
-        surfaceContainerHighest: isLight
-            ? const Color(0xFFE3E5E9)
-            : const Color(0xFF33363B),
-      );
-
+  final colors = brightness == Brightness.light ? _light : _dark;
   final base = ThemeData(colorScheme: colors);
   final text = base.textTheme;
   final rounded = RoundedRectangleBorder(
-    borderRadius: BorderRadius.circular(16),
+    borderRadius: BorderRadius.circular(AppRadius.m),
   );
   const buttonSize = Size(64, 52);
 
@@ -80,6 +99,7 @@ ThemeData buildTheme(Brightness brightness) {
       scrolledUnderElevation: 0,
       centerTitle: false,
     ),
+    dividerTheme: DividerThemeData(color: colors.outlineVariant, space: 1),
     cardTheme: CardThemeData(
       color: colors.surfaceContainerLow,
       elevation: 0,
@@ -88,19 +108,21 @@ ThemeData buildTheme(Brightness brightness) {
       clipBehavior: Clip.antiAlias,
     ),
     filledButtonTheme: FilledButtonThemeData(
-      style: FilledButton.styleFrom(minimumSize: buttonSize),
+      style: FilledButton.styleFrom(minimumSize: buttonSize, shape: rounded),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
-      style: OutlinedButton.styleFrom(minimumSize: buttonSize),
+      style: OutlinedButton.styleFrom(minimumSize: buttonSize, shape: rounded),
     ),
     inputDecorationTheme: InputDecorationThemeData(
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(AppRadius.m),
+      ),
     ),
     progressIndicatorTheme: ProgressIndicatorThemeData(
       linearTrackColor: colors.surfaceContainerHighest,
     ),
     chipTheme: ChipThemeData(
-      shape: const StadiumBorder(),
+      shape: rounded,
       side: BorderSide(color: colors.outlineVariant),
       showCheckmark: false,
     ),

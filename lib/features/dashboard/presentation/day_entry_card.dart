@@ -79,7 +79,7 @@ class _Thumbnail extends ConsumerWidget {
       child: InkWell(
         onTap: () => unawaited(_open(context, ref)),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppRadius.m),
           child: SizedBox.square(dimension: 88, child: _Photo(id: id)),
         ),
       ),

@@ -51,7 +51,7 @@ class _Day extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme;
     final color = isSelected
-        ? colors.onPrimary
+        ? colors.onPrimaryContainer
         : isFuture
         ? colors.outline
         : colors.onSurface;
@@ -62,13 +62,13 @@ class _Day extends StatelessWidget {
       label: DateFormat('EEEE d MMMM').format(date),
       excludeSemantics: true,
       child: InkWell(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppRadius.m),
         onTap: isFuture ? null : onTap,
         child: Ink(
           padding: const EdgeInsets.symmetric(vertical: AppSpacing.s),
           decoration: BoxDecoration(
-            color: isSelected ? colors.primary : null,
-            borderRadius: BorderRadius.circular(12),
+            color: isSelected ? colors.primaryContainer : null,
+            borderRadius: BorderRadius.circular(AppRadius.m),
           ),
           child: Column(
             children: [

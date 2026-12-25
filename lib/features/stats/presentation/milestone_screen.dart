@@ -47,7 +47,7 @@ class MilestoneScreen extends ConsumerWidget {
                     ProgressRings(
                       size: 180,
                       strokeWidth: 16,
-                      rings: [(value: 1, color: colors.primary)],
+                      rings: [(value: 1, color: colors.primaryContainer)],
                       child: Text('$milestone', style: text.displayMedium),
                     ),
                   ],

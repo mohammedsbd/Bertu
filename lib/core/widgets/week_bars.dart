@@ -74,8 +74,8 @@ class WeekBars extends StatelessWidget {
                     toY: point.minutes.toDouble(),
                     width: 20,
                     color: point.date == highlighted.dateOnly
-                        ? colors.primary
-                        : colors.primary.withValues(alpha: 0.35),
+                        ? colors.primaryContainer
+                        : colors.onSurface,
                     borderRadius: const BorderRadius.vertical(
                       top: Radius.circular(4),
                     ),

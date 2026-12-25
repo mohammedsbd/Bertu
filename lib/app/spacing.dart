@@ -7,6 +7,11 @@ abstract final class AppSpacing {
   static const double xl = 32;
 }
 
+/// Corner radius for cards, buttons and fields.
+abstract final class AppRadius {
+  static const double m = 6;
+}
+
 /// Window width classes from Material 3.
 abstract final class Breakpoints {
   /// Below this width the app looks like a phone app.

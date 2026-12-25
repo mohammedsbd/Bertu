@@ -107,6 +107,7 @@ class _GoalCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final foreground = selected ? colors.onPrimaryContainer : colors.onSurface;
     final (icon, label) = switch (goal) {
       FitnessGoal.loseWeight => (Icons.monitor_weight_outlined, 'Lose weight'),
       FitnessGoal.buildMuscle => (Icons.fitness_center, 'Build muscle'),
@@ -117,13 +118,7 @@ class _GoalCard extends StatelessWidget {
       selected: selected,
       button: true,
       child: Card(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(16),
-          side: BorderSide(
-            color: selected ? colors.primary : Colors.transparent,
-            width: 2,
-          ),
-        ),
+        color: selected ? colors.primaryContainer : null,
         child: InkWell(
           onTap: onTap,
           child: Padding(
@@ -132,8 +127,12 @@ class _GoalCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               spacing: AppSpacing.m,
               children: [
-                Icon(icon, color: selected ? colors.primary : null),
-                Text(label, style: Theme.of(context).textTheme.titleMedium),
+                Icon(icon, color: foreground),
+                Text(
+                  label,
+                  style: Theme.of(context).textTheme.titleMedium
+                      ?.copyWith(color: foreground),
+                ),
               ],
             ),
           ),

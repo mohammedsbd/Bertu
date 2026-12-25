@@ -210,6 +210,8 @@ class _StepCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
     final colors = Theme.of(context).colorScheme;
+    final isRest = session.step is RestStep;
+    final foreground = isRest ? colors.onPrimaryContainer : colors.onSurface;
     // Big enough to read with the phone on the floor.
     final bigNumber = switch (session.step) {
       ExerciseStep(:final exercise) when exercise.reps != null =>
@@ -229,7 +231,7 @@ class _StepCard extends StatelessWidget {
       ),
       child: Card(
         key: ValueKey(session.stepIndex),
-        color: session.step is RestStep ? colors.primaryContainer : null,
+        color: isRest ? colors.primaryContainer : null,
         child: Center(
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(AppSpacing.l),
@@ -238,12 +240,21 @@ class _StepCard extends StatelessWidget {
               children: [
                 Text(
                   title,
-                  style: text.headlineSmall,
+                  style: text.headlineSmall?.copyWith(color: foreground),
                   textAlign: TextAlign.center,
                 ),
                 if (bigNumber != null)
-                  FittedBox(child: Text(bigNumber, style: text.displayMedium)),
-                Text(hint, textAlign: TextAlign.center),
+                  FittedBox(
+                    child: Text(
+                      bigNumber,
+                      style: text.displayMedium?.copyWith(color: foreground),
+                    ),
+                  ),
+                Text(
+                  hint,
+                  style: TextStyle(color: foreground),
+                  textAlign: TextAlign.center,
+                ),
               ],
             ),
           ),

@@ -52,6 +52,8 @@ class AppShell extends ConsumerWidget {
               leading: FloatingActionButton(
                 tooltip: 'Add to today',
                 elevation: 0,
+                backgroundColor: colors.primary,
+                foregroundColor: colors.onPrimary,
                 onPressed: quickAdd,
                 child: const Icon(Icons.add),
               ),
