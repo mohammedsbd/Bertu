@@ -6,10 +6,16 @@ version: 0.1.0+1
 environment:
   sdk: ^3.14.3
 
+# One `flutter pub get` also prepares the package with the rules.
+workspace:
+  - packages/stride_domain
+
 dependencies:
   flutter:
     sdk: flutter
   material_ui: ^1.1.0
+  stride_domain:
+    path: packages/stride_domain
 
 dev_dependencies:
   flutter_test:
