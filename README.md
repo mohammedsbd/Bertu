@@ -1,12 +1,28 @@
 # Bertu
 
 Bertu will be a simple fitness app for Android, iOS and the web, built with
-Flutter. The base is ready: four empty screens with a bottom bar.
+Flutter. It is at an early stage: only the base is ready.
 
 Bertu (በርቱ) is Amharic for "keep it up", said to a group. The code uses the older
 name `stride` in its package name and app id.
 
 Group project for SE331 Mobile Application Development, BITS College.
+
+## Where we are
+
+Done:
+
+- Project structure, theme and logo
+- Riverpod for state and GoRouter for navigation
+- Four placeholder screens with a bottom bar: Home, Workouts, Stats and Profile
+
+Not built yet:
+
+- Sign up and log in
+- Workouts with a timer
+- Step counting and GPS tracking
+- Stats and history
+- Saving data, and the NestJS server
 
 ## Run it
 
@@ -39,11 +55,11 @@ lib/
   main.dart          starts the app
   app/               router, bottom bar, theme, spacing
   core/              small things that many features use
-  features/
-    home/            the day at a glance
-    workouts/        list, details and timer
-    stats/           charts and history
-    profile/         personal details and settings
+  features/          one folder per feature, placeholder screens for now
+    home/
+    workouts/
+    stats/
+    profile/
 packages/
   stride_domain/     rules in plain Dart, without Flutter
 test/                app tests
