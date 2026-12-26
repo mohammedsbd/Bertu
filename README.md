@@ -30,8 +30,8 @@ You need [Flutter](https://docs.flutter.dev/get-started) 3.50 or newer, and Andr
 Studio with an emulator, or an Android phone with USB debugging turned on.
 
 ```bash
-git clone https://github.com/mohammedsbd/FLutter-Fitness-app.git
-cd FLutter-Fitness-app
+git clone https://github.com/mohammedsbd/Bertu.git
+cd Bertu
 flutter pub get
 flutter run
 ```
@@ -84,7 +84,7 @@ Why we chose this: [folders](docs/adr/001-layers-and-folders.md),
 ## Work on a task
 
 The tasks are in the
-[project task list](https://github.com/mohammedsbd/FLutter-Fitness-app/issues/23).
+[project task list](https://github.com/mohammedsbd/Bertu/issues/23).
 Make a branch from `main` for your task, then open a pull request. Another member
 reviews it before it is merged.
 
