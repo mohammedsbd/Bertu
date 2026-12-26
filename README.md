@@ -1,7 +1,7 @@
 # Bertu
 
 Bertu will be a simple fitness app for Android, iOS and the web, built with
-Flutter. This branch is the starting point: one screen with the logo.
+Flutter. The base is ready: four empty screens with a bottom bar.
 
 Bertu (በርቱ) is Amharic for "keep it up", said to a group. The code uses the older
 name `stride` in its package name and app id.
@@ -29,7 +29,41 @@ several minutes.
 dart format .
 flutter analyze
 flutter test
+(cd packages/stride_domain && dart test)
 ```
+
+## How the code is organised
+
+```
+lib/
+  main.dart          starts the app
+  app/               router, bottom bar, theme, spacing
+  core/              small things that many features use
+  features/
+    home/            the day at a glance
+    workouts/        list, details and timer
+    stats/           charts and history
+    profile/         personal details and settings
+packages/
+  stride_domain/     rules in plain Dart, without Flutter
+test/                app tests
+docs/                design files and decisions
+```
+
+Start reading at `lib/main.dart`, then `lib/app/router.dart`. The greeting on Home
+shows how the parts work together: the rule is in `stride_domain`, the time comes from
+a Riverpod provider in `lib/core/clock.dart`, and `home_screen.dart` shows the result.
+
+To add a screen, create it in its feature's `presentation/` folder and list it in
+`lib/app/router.dart`.
+
+Import `package:material_ui/material_ui.dart` for widgets, not
+`package:flutter/material.dart`. Flutter moved Material into its own package. The
+widgets are the same.
+
+Why we chose this: [folders](docs/adr/001-layers-and-folders.md),
+[Riverpod](docs/adr/002-state-management.md) and
+[GoRouter](docs/adr/003-navigation.md).
 
 ## Work on a task
 
