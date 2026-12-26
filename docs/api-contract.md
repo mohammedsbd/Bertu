@@ -1,8 +1,8 @@
 # API contract for the NestJS server
 
-The app does not use a server yet. This page is a proposal for one, based on the
-repository interfaces in
-[`repositories.dart`](../packages/stride_domain/lib/src/repositories.dart).
+This is a plan. The server does not exist yet, and neither do the app classes named
+here, such as `AuthRepository`. They show which part of the app will use each
+address.
 
 ## Rules
 

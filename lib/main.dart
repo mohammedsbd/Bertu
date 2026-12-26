@@ -1,20 +1,27 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'app/app.dart';
-import 'core/storage/hive_store.dart';
-import 'core/storage/key_value_store.dart';
+void main() => runApp(const BertuApp());
 
-Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await Hive.initFlutter();
-  final store = await HiveStore.open();
+class BertuApp extends StatelessWidget {
+  const BertuApp({super.key});
 
-  runApp(
-    ProviderScope(
-      overrides: [keyValueStoreProvider.overrideWithValue(store)],
-      child: const BertuApp(),
-    ),
-  );
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Bertu',
+      debugShowCheckedModeBanner: false,
+      home: Scaffold(
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            spacing: 16,
+            children: [
+              Image.asset('assets/logo.png', width: 96, height: 96),
+              const Text('Bertu'),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }
