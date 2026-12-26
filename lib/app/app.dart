@@ -1,19 +1,20 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../features/home/presentation/home_screen.dart';
+import 'router.dart';
 import 'theme.dart';
 
-class BertuApp extends StatelessWidget {
+class BertuApp extends ConsumerWidget {
   const BertuApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
+  Widget build(BuildContext context, WidgetRef ref) {
+    return MaterialApp.router(
       title: 'Bertu',
       debugShowCheckedModeBanner: false,
       theme: buildTheme(Brightness.light),
       darkTheme: buildTheme(Brightness.dark),
-      home: const HomeScreen(),
+      routerConfig: ref.watch(routerProvider),
     );
   }
 }

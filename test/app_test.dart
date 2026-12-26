@@ -20,4 +20,18 @@ void main() {
     await openApp(tester);
     expect(find.text('Good morning'), findsOneWidget);
   });
+
+  testWidgets('each button in the bottom bar opens its screen', (tester) async {
+    await openApp(tester);
+    for (final (button, text) in [
+      ('Workouts', 'The workouts will be here.'),
+      ('Stats', 'Your progress will be here.'),
+      ('Profile', 'Your details will be here.'),
+      ('Home', 'Your day will be here.'),
+    ]) {
+      await tester.tap(find.text(button).last);
+      await tester.pumpAndSettle();
+      expect(find.text(text), findsOneWidget);
+    }
+  });
 }
